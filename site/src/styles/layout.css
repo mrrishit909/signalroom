@@ -42,6 +42,28 @@ main {
   color: var(--muted);
 }
 
+/* Legibility plates. The ribbon is one fixed full-viewport stage, so the coil
+   (Season, Promo, and Year on phone/portrait tablet) sits behind whatever
+   scene copy scrolls past it; without a backing, the copy, annotation and
+   comp readout labels were drawn straight across the coil's bands. Same
+   midnight-plate treatment as the Till Bar, no blur. The negative margin
+   keeps the text itself on the column's left edge. */
+.scene-copy,
+.annotation,
+.comp-readout {
+  background: color-mix(in srgb, var(--midnight) 88%, transparent);
+  border-radius: 4px;
+}
+.scene-copy,
+.annotation {
+  width: fit-content;
+  padding: 6px 10px;
+  margin-left: -10px;
+}
+.comp-readout {
+  padding: 12px 14px;
+}
+
 .big-numeral {
   position: absolute;
   top: 10vh;
@@ -347,7 +369,8 @@ main {
   gap: 6px;
 }
 .axis-tick {
-  background: none;
+  /* Opaque, not none: on phone/portrait tablet the axis row sits over the coil. */
+  background: var(--midnight);
   border: 1px dashed var(--muted);
   color: var(--muted);
   font-size: 10px;
@@ -676,8 +699,9 @@ main {
 }
 
 @media (hover: none) {
-  .slice-cell:hover,
-  .axis-tick:hover {
+  /* .axis-tick is left out: it has no hover style to cancel, and "inherit"
+     would turn its opaque plate transparent after a tap. */
+  .slice-cell:hover {
     background: inherit;
   }
 }
