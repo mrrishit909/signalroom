@@ -31,8 +31,10 @@ export function Opening({ onDone }: { onDone: () => void }) {
     onDone();
   }
 
+  // Same timer and skip inputs with or without reduced motion. Reduced motion only changes what the
+  // overlay shows (the settled frame, nothing moving); it used to return early here, which left the
+  // overlay up for good on a first visit, with no button and no key that closed it.
   useEffect(() => {
-    if (reducedMotion) return; // no timer: reduced motion shows the settled frame immediately, still skippable via the same finish()
     let skipped = false;
     const timer = setTimeout(() => {
       if (!skipped) finish();
@@ -52,7 +54,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
       window.removeEventListener("wheel", skipOnInput);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reducedMotion]);
+  }, []);
 
   useEffect(() => {
     try {
