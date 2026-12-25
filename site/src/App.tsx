@@ -36,7 +36,9 @@ function Shell() {
             const id = entry.target.getAttribute("data-scene");
             const match = SCENES.find((s) => s.id === id);
             if (match) setActiveScene(match.id);
-            if (id === "slice") setSliceVisible(true);
+            // Shelf and Return need the large fixtures; start loading as soon as any scene from Slice on is reached,
+            // so a jump straight to Shelf (scene nav, deep link, fast scroll) does not wait forever.
+            if (id && LATE_SCENES.has(id)) setSliceVisible(true);
           }
         }
       },
@@ -70,6 +72,8 @@ function Shell() {
     </>
   );
 }
+
+const LATE_SCENES = new Set(["slice", "shelf", "return", "proof"]);
 
 export default function App() {
   const monthly = useMonthly();
