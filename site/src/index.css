@@ -38,7 +38,10 @@ body {
   margin: 0;
   background: var(--midnight);
   color: var(--cream);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden on body made body a scroll container (overflow-y computed to auto),
+     so the Season scene's position: sticky stuck to body, which never scrolls, and never pinned.
+     clip still cuts off sideways overflow without creating a scroll container. */
+  overflow-x: clip;
 }
 
 #root {
